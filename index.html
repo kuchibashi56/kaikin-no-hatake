@@ -325,7 +325,7 @@ const RECIPES=[
    unlock:['got:sawdust'],reveal:['got:sawdust'],hint:'木くずをまとめて蒸し焼きにする'},
   {id:'mill',out:{mill:1},inputs:{wheat:12,plank:6},station:['workbench'],
    unlock:['got:wheat'],reveal:['got:farm'],hint:'麦×12 と 板材×6'},
-  {id:'flour',out:{flour:1},inputs:{wheat:4},station:['mill'],
+  {id:'flour',out:{flour:1},inputs:{wheat:4},station:['mill'],time:60,
    unlock:['got:mill'],reveal:['got:mill'],hint:'麦を挽いた物'},
   {id:'bread',out:{bread:1},inputs:{flour:3},station:['furnace'],time:90,
    unlock:['got:flour','got:furnace'],reveal:['got:mill'],hint:'小麦粉を火にかけた物'},
