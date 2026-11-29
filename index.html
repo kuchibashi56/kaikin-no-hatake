@@ -327,8 +327,8 @@ const RECIPES=[
    unlock:['got:wheat'],reveal:['got:farm'],hint:'麦×12 と 板材×6'},
   {id:'flour',out:{flour:1},inputs:{wheat:4},station:['mill'],
    unlock:['got:mill'],reveal:['got:mill'],hint:'麦を挽いた物'},
-  {id:'bread',out:{bread:1},inputs:{flour:3},station:['mill'],
-   unlock:['got:flour'],reveal:['got:mill'],hint:'小麦粉を使う何か'},
+  {id:'bread',out:{bread:1},inputs:{flour:3},station:['furnace'],time:90,
+   unlock:['got:flour','got:furnace'],reveal:['got:mill'],hint:'小麦粉を火にかけた物'},
 
   /* ---- Tier 2 ここから ---- */
   {id:'pickaxe',out:{pickaxe:1},inputs:{branch:4,stone:4},station:['workbench'],
@@ -414,6 +414,11 @@ const RECIPES=[
    unlock:['got:chicken'],reveal:['got:chicken'],hint:'鶏に飼葉を与えて待つ'},
   {id:'milk',out:{milk:2,dung:2},inputs:{feed:4,herb:2},station:['goat'],time:540,
    unlock:['got:goat'],reveal:['got:goat'],hint:'山羊に飼葉と薬草を与えて待つ'},
+  /* 良い物を食べさせると、多く産む。とうもろこしの行き先 */
+  {id:'egg_rich',out:{egg:5,dung:2},inputs:{cornbread:1,feed:2},station:['chicken'],time:360,
+   unlock:['got:cornbread'],reveal:['got:corn'],hint:'良い物を食べた鶏は、よく産む'},
+  {id:'milk_rich',out:{milk:5,dung:3},inputs:{cornbread:1,feed:3,herb:2},station:['goat'],time:540,
+   unlock:['got:cornbread'],reveal:['got:corn'],hint:'良い物を食べた山羊は、よく出す'},
 
   /* ---- 集落との交易。station なしで、材料を渡して受け取る ---- */
   /* 差し入れ。見返りは物ではなく評判で、評判は消えずに積み上がる */
@@ -879,8 +884,14 @@ function simulate(maxSec=86400){
       Object.keys(q).forEach(k=>{
         const short=q[k]-cnt(c,k)-pend(k);
         if(short<=0)return;
-        const src=targets.find(r=>r.out[k]);     /* 採取物は作り方が無いので止まる */
-        if(!src)return;
+        /* 同じ物を出す作り方が複数あるときは、材料の少ない方を選ぶ。
+           並び順で選ぶと、豪華な作り方をたどって輪になることがある */
+        const srcs=targets.filter(r=>r.out[k]);  /* 採取物は作り方が無いので止まる */
+        if(!srcs.length)return;
+        const cost=r=>{const i=inputsOf(r);let n=0;
+          for(const j in i)n+=i[j];
+          return Object.keys(i).length*100+n;};
+        const src=srcs.reduce((a,b)=>cost(b)<cost(a)?b:a);
         const runs=Math.min(30,Math.ceil(short/src.out[k]));
         const inp=inputsOf(src);
         for(const j in inp)need(j,inp[j]*runs);
