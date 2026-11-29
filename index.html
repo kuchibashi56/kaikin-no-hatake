@@ -955,7 +955,22 @@ function entry(r,t){const k=Object.keys(r.out)[0],it=ITEMS[k];
    ART に名前を並べると、その物は img/<種別>/<名前>.png になり、
    並んでいない物はこれまでどおり絵文字で出る。混ざっても崩れない。
    例: const ART=['item.stone','node.ore','area.cave']; */
-const ART=[];
+const ART=['item.branch','item.stone','item.log','item.plank','item.wheat',
+  'item.flour','item.sawdust','item.dung','item.bark','item.manure',
+  'item.bread','item.potato','item.baked','item.berry','item.herb',
+  'item.cobweb','item.cuore','item.copper','item.thread','item.cloth',
+  'item.rope','item.meat','item.hide','item.fish','item.riverfish',
+  'item.cavefish','item.himono','item.salt','item.spice','item.feed',
+  'item.cage','item.trap','item.egg','item.milk','item.cheese','item.jerky',
+  'item.soup','item.pie','item.grilled','item.cornbread','item.fame',
+  'item.steel','item.cseed','item.corn','item.ore','item.iron','item.sand',
+  'item.water','item.charcoal','item.glass','item.clay','item.brick',
+  'item.workbench','item.mill','item.furnace','item.farm','item.crate',
+  'item.vault','item.bellows','item.firebrick','item.compost','item.pantry',
+  'item.loom','item.kitchen','item.chicken','item.goat','item.trader',
+  'item.smith','item.herbalist','item.stone_axe','item.pickaxe',
+  'item.iron_axe','item.shovel','item.bucket','item.lantern','item.rod',
+  'item.rod2','item.cart','item.boat','item.steeltool','item.charm'];
 const ART_BAD={};
 /* 読めなかった絵は覚えておき、次からは絵文字で描く。
    0.5秒ごとに描き直すので、覚えないと毎回空き枠が出てしまう */
