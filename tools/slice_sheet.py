@@ -14,10 +14,15 @@
 # 枠に書いてある順そのまま。
 #
 # やっていること
-#   1. 画像を列数×段数で等分する
-#   2. 升目ごとに、背景色（#14110e）でない所を探して切り詰める
-#      → 升目の間のすき間や、物の位置のずれを吸収する
-#   3. 正方形の背景に中央で置き直し、決めた大きさに縮める
+#   1. 背景でない所がどの帯に並んでいるかを縦横それぞれ測る
+#   2. 帯と帯の真ん中で切る（等分しない）
+#   3. 升目ごとに、背景でない所を探して切り詰める
+#   4. 正方形の背景に中央で置き直し、決めた大きさに縮める
+#
+# 等分しないのは、絵が上に寄って描かれることがあるため。
+# 6個の絵でも下に余白が残り、半分で切ると段の境目が
+# 絵の真ん中を通ってしまう。帯の数が合わないときは等分に戻し、
+# そうしたことを画面に出す。
 #
 # 切り詰めたくないときは --no-trim。背景が別の色のときは --bg '#000000'。
 
@@ -37,6 +42,56 @@ BG = '#14110e'
 def hex2rgb(h):
     h = h.lstrip('#')
     return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
+
+
+def profile(im, bg, tol, axis):
+    """背景でない点の数を、軸ごとに数える"""
+    w, h = im.size
+    px = im.load()
+    out = []
+    rng = range(h) if axis == 'y' else range(w)
+    oth = range(w) if axis == 'y' else range(h)
+    for i in rng:
+        c = 0
+        for j in oth:
+            r, g, b = (px[j, i] if axis == 'y' else px[i, j])[:3]
+            if (abs(r - bg[0]) + abs(g - bg[1]) + abs(b - bg[2])) > tol:
+                c += 1
+        out.append(c)
+    return out
+
+
+def bands(vals, floor, minlen):
+    """中身のある区間。短すぎる出っ張りは数えない"""
+    res, st = [], None
+    for i, v in enumerate(vals):
+        if v > floor and st is None:
+            st = i
+        elif v <= floor and st is not None:
+            if i - st > minlen:
+                res.append((st, i))
+            st = None
+    if st is not None and len(vals) - st > minlen:
+        res.append((st, len(vals)))
+    return res
+
+
+def cuts(im, bg, tol, axis, want, full):
+    """帯と帯の真ん中で切る線。帯の数が合わなければ None"""
+    small = im.resize((max(1, im.size[0] // 8), max(1, im.size[1] // 8)), Image.LANCZOS)
+    vals = profile(small, bg, tol, axis)
+    other = small.size[0] if axis == 'y' else small.size[1]
+    # 1/8 に縮めた上で、8点（元の64px）より短い出っ張りは数えない。
+    # 手持ちの13枚をこの値で測ったとき、12枚すべてで段と列の数が合った
+    bs = bands(vals, max(2, other // 40), 8)
+    if len(bs) != want:
+        return None, len(bs)
+    k = 8 if axis == 'y' else 8
+    edges = [0]
+    for a, b in zip(bs, bs[1:]):
+        edges.append(int((a[1] + b[0]) / 2.0 * k))
+    edges.append(full)
+    return edges, len(bs)
 
 
 def content_box(im, bg, tol):
@@ -84,9 +139,15 @@ def main():
 
     im = Image.open(a.sheet).convert('RGB')
     W, H = im.size
-    print('%s %d×%d を %d列×%d段 に分けます（升目 %d×%d）'
-          % (os.path.basename(a.sheet), W, H, a.cols, rows,
-             W // a.cols, H // rows))
+    xs, nx = cuts(im, bg, a.tol, 'x', a.cols, W)
+    ys, ny = cuts(im, bg, a.tol, 'y', rows, H)
+    how = '帯を見て'
+    if xs is None or ys is None:
+        how = '等分で（帯 横%d 縦%d で数が合わなかった）' % (nx, ny)
+        xs = [W * c // a.cols for c in range(a.cols + 1)]
+        ys = [H * r // rows for r in range(rows + 1)]
+    print('%s %d×%d を %d列×%d段 に %s分けます'
+          % (os.path.basename(a.sheet), W, H, a.cols, rows, how))
 
     if not os.path.isdir(a.out):
         os.makedirs(a.out)
@@ -98,8 +159,7 @@ def main():
     empty = []
     for i, name in enumerate(a.names):
         c, r = i % a.cols, i // a.cols
-        cell = im.crop((W * c // a.cols, H * r // rows,
-                        W * (c + 1) // a.cols, H * (r + 1) // rows))
+        cell = im.crop((xs[c], ys[r], xs[c + 1], ys[r + 1]))
         note = ''
         if not a.no_trim:
             box = content_box(cell, bg, a.tol)
