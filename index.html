@@ -1014,7 +1014,10 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const mmss=m=>{const s=Math.max(0,Math.ceil(m/1000));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');};
 const dur=sec=>sec<60?sec+'秒':(sec<3600?Math.round(sec/60)+'分':(sec/3600).toFixed(1)+'時間');
-function toast(t){const d=document.createElement('div');d.textContent=t;
+/* 知らせの中身は、この1枚の中で組み立てた文字列だけ。
+   セーブの読み込みなど外から来た文字は、ここには渡していない。
+   画像の札（icoI など）をそのまま出せるように、文字ではなく中身として置く */
+function toast(t){const d=document.createElement('div');d.innerHTML=t;
   $('toast').appendChild(d);setTimeout(()=>d.remove(),1900);}
 const TAGS={station:'<span class="tag s">作業場</span>',tool:'<span class="tag t">道具</span>',
             plot:'<span class="tag s">区画</span>',storage:'<span class="tag s">収納</span>',
