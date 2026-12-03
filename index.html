@@ -96,6 +96,7 @@
 
   .tr{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid #2a241e}
   .tr:last-child{border-bottom:none}
+  .lvv{font-weight:700;color:#c9a227;font-variant-numeric:tabular-nums}
   .tr .tl{flex:1;min-width:0;font-size:13.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   .tr .tu{color:#6f655a;font-size:11.5px;flex:0 0 auto}
   input[type=number]{width:58px;flex:0 0 auto;background:#14110e;border:1px solid #3a322a;
@@ -146,111 +147,111 @@
    mods     : 持っているだけで効く補正。mul=倍率 add=加算
    ============================================================ */
 const ITEMS={
-  branch:{name:'枝',    icon:'🌿',kind:'material'},
-  stone: {name:'石',    icon:'🪨',kind:'material'},
-  log:   {name:'丸太',  icon:'🪵',kind:'material'},
-  plank: {name:'板材',  icon:'🟫',kind:'material'},
-  wheat: {name:'麦',    icon:'🌾',kind:'material',cat:'food'},
-  flour: {name:'小麦粉',icon:'🏺',kind:'material'},
-  sawdust:{name:'木くず',icon:'🟨',kind:'material'},
-  dung:   {name:'厩肥',  icon:'💩',kind:'material'},
-  bark:   {name:'バークチップ',icon:'🍁',kind:'material'},
-  manure: {name:'堆肥',  icon:'🍂',kind:'material'},
-  bread: {name:'パン',  icon:'🍞',kind:'material',cat:'food'},
-  potato:{name:'じゃがいも',icon:'🥔',kind:'material',cat:'food'},
-  baked: {name:'焼き芋',icon:'🍠',kind:'material',cat:'food'},
+  branch:{name:'枝',    icon:'🌿',kind:'material',field:'gather'},
+  stone: {name:'石',    icon:'🪨',kind:'material',field:'gather'},
+  log:   {name:'丸太',  icon:'🪵',kind:'material',field:'gather'},
+  plank: {name:'板材',  icon:'🟫',kind:'material',field:'gather'},
+  wheat: {name:'麦',    icon:'🌾',kind:'material',cat:'food',field:'farm'},
+  flour: {name:'小麦粉',icon:'🏺',kind:'material',field:'farm'},
+  sawdust:{name:'木くず',icon:'🟨',kind:'material',field:'gather'},
+  dung:   {name:'厩肥',  icon:'💩',kind:'material',field:'farm'},
+  bark:   {name:'バークチップ',icon:'🍁',kind:'material',field:'gather'},
+  manure: {name:'堆肥',  icon:'🍂',kind:'material',field:'farm'},
+  bread: {name:'パン',  icon:'🍞',kind:'material',cat:'food',field:'cook'},
+  potato:{name:'じゃがいも',icon:'🥔',kind:'material',cat:'food',field:'farm'},
+  baked: {name:'焼き芋',icon:'🍠',kind:'material',cat:'food',field:'cook'},
 
   /* ---- Tier 4 の素材 ---- */
-  berry:  {name:'木の実',  icon:'🫐',kind:'material',cat:'food'},
-  herb:   {name:'薬草',    icon:'🍃',kind:'material'},
-  cobweb: {name:'クモの巣',icon:'🕸',kind:'material'},
-  cuore:  {name:'銅鉱石',  icon:'🔶',kind:'material'},
-  copper: {name:'銅',      icon:'🟠',kind:'material'},
-  thread: {name:'糸',      icon:'🧵',kind:'material'},
-  cloth:  {name:'布',      icon:'🧶',kind:'material'},
-  rope:   {name:'縄',      icon:'🪢',kind:'material'},
-  meat:   {name:'生肉',    icon:'🍖',kind:'material',cat:'food'},
-  hide:   {name:'毛皮',    icon:'🧳',kind:'material'},
-  fish:     {name:'海魚',  icon:'🐟',kind:'material',cat:'food'},
-  riverfish:{name:'川魚',  icon:'🐠',kind:'material',cat:'food'},
-  cavefish: {name:'洞窟魚',icon:'🐡',kind:'material',cat:'food'},
-  himono:   {name:'干物',  icon:'🍥',kind:'material',cat:'food'},
-  salt:   {name:'塩',      icon:'🧂',kind:'material'},
-  spice:  {name:'香辛料',  icon:'🌶',kind:'material'},
-  feed:   {name:'飼葉',    icon:'🪴',kind:'material'},
-  cage:   {name:'生け捕りの檻',icon:'🧺',kind:'material'},
-  trap:   {name:'罠',      icon:'🪤',kind:'material'},
-  egg:    {name:'卵',      icon:'🥚',kind:'material',cat:'food'},
-  milk:   {name:'乳',      icon:'🥛',kind:'material',cat:'food'},
+  berry:  {name:'木の実',  icon:'🫐',kind:'material',cat:'food',field:'gather'},
+  herb:   {name:'薬草',    icon:'🍃',kind:'material',field:'farm'},
+  cobweb: {name:'クモの巣',icon:'🕸',kind:'material',field:'mine'},
+  cuore:  {name:'銅鉱石',  icon:'🔶',kind:'material',field:'mine'},
+  copper: {name:'銅',      icon:'🟠',kind:'material',field:'smith'},
+  thread: {name:'糸',      icon:'🧵',kind:'material',field:'weave'},
+  cloth:  {name:'布',      icon:'🧶',kind:'material',field:'weave'},
+  rope:   {name:'縄',      icon:'🪢',kind:'material',field:'weave'},
+  meat:   {name:'生肉',    icon:'🍖',kind:'material',cat:'food',field:'farm'},
+  hide:   {name:'毛皮',    icon:'🧳',kind:'material',field:'farm'},
+  fish:     {name:'海魚',  icon:'🐟',kind:'material',cat:'food',field:'fish'},
+  riverfish:{name:'川魚',  icon:'🐠',kind:'material',cat:'food',field:'fish'},
+  cavefish: {name:'洞窟魚',icon:'🐡',kind:'material',cat:'food',field:'fish'},
+  himono:   {name:'干物',  icon:'🍥',kind:'material',cat:'food',field:'cook'},
+  salt:   {name:'塩',      icon:'🧂',kind:'material',field:'mine'},
+  spice:  {name:'香辛料',  icon:'🌶',kind:'material',field:'trade'},
+  feed:   {name:'飼葉',    icon:'🪴',kind:'material',field:'farm'},
+  cage:   {name:'生け捕りの檻',icon:'🧺',kind:'material',field:'farm'},
+  trap:   {name:'罠',      icon:'🪤',kind:'material',field:'farm'},
+  egg:    {name:'卵',      icon:'🥚',kind:'material',cat:'food',field:'farm'},
+  milk:   {name:'乳',      icon:'🥛',kind:'material',cat:'food',field:'farm'},
 
   /* ---- 料理 ---- */
-  cheese: {name:'チーズ',      icon:'🧀',kind:'material',cat:'food'},
-  jerky:  {name:'干し肉',      icon:'🥓',kind:'material',cat:'food'},
-  soup:   {name:'野菜スープ',  icon:'🍲',kind:'material',cat:'food'},
-  pie:    {name:'木の実のパイ',icon:'🥧',kind:'material',cat:'food'},
-  grilled:{name:'焼き魚',      icon:'🍢',kind:'material',cat:'food'},
-  cornbread:{name:'コーンブレッド',icon:'🫓',kind:'material',cat:'food'},
+  cheese: {name:'チーズ',      icon:'🧀',kind:'material',cat:'food',field:'cook'},
+  jerky:  {name:'干し肉',      icon:'🥓',kind:'material',cat:'food',field:'cook'},
+  soup:   {name:'野菜スープ',  icon:'🍲',kind:'material',cat:'food',field:'cook'},
+  pie:    {name:'木の実のパイ',icon:'🥧',kind:'material',cat:'food',field:'cook'},
+  grilled:{name:'焼き魚',      icon:'🍢',kind:'material',cat:'food',field:'cook'},
+  cornbread:{name:'コーンブレッド',icon:'🫓',kind:'material',cat:'food',field:'cook'},
 
   /* ---- 集落 ---- */
-  fame:  {name:'評判',      icon:'🎖',kind:'material'},
-  steel: {name:'鋼',        icon:'🔗',kind:'material'},
-  cseed: {name:'珍しい種',  icon:'🌰',kind:'material'},
-  corn:  {name:'とうもろこし',icon:'🌽',kind:'material',cat:'food'},
-  ore:   {name:'鉱石',  icon:'🧱',kind:'material'},
-  iron:  {name:'鉄',    icon:'🔩',kind:'material'},
+  fame:  {name:'評判',      icon:'🎖',kind:'material',field:'trade'},
+  steel: {name:'鋼',        icon:'🔗',kind:'material',field:'smith'},
+  cseed: {name:'珍しい種',  icon:'🌰',kind:'material',field:'farm'},
+  corn:  {name:'とうもろこし',icon:'🌽',kind:'material',cat:'food',field:'farm'},
+  ore:   {name:'鉱石',  icon:'🧱',kind:'material',field:'mine'},
+  iron:  {name:'鉄',    icon:'🔩',kind:'material',field:'smith'},
 
   /* ---- Tier 3 の素材 ---- */
-  sand:    {name:'砂',    icon:'🏜',kind:'material'},
-  water:   {name:'水',    icon:'💧',kind:'material'},
-  charcoal:{name:'木炭',  icon:'⬛',kind:'material'},
-  glass:   {name:'ガラス',icon:'🫙',kind:'material'},
-  clay:    {name:'粘土',  icon:'🟤',kind:'material'},
-  brick:   {name:'レンガ',icon:'🟧',kind:'material'},
+  sand:    {name:'砂',    icon:'🏜',kind:'material',field:'gather'},
+  water:   {name:'水',    icon:'💧',kind:'material',field:'gather'},
+  charcoal:{name:'木炭',  icon:'⬛',kind:'material',field:'smith'},
+  glass:   {name:'ガラス',icon:'🫙',kind:'material',field:'smith'},
+  clay:    {name:'粘土',  icon:'🟤',kind:'material',field:'mine'},
+  brick:   {name:'レンガ',icon:'🟧',kind:'material',field:'smith'},
 
-  workbench:{name:'作業台',  icon:'🛠', kind:'station'},
-  mill:     {name:'粉引き機',icon:'⚙️',kind:'station'},
-  furnace:  {name:'炉',      icon:'🔥',kind:'station'},
-  farm:     {name:'畑',      icon:'🟩',kind:'plot'},
-  crate:    {name:'収納箱',  icon:'📦',kind:'storage'},
-  vault:    {name:'石蔵',    icon:'🏯',kind:'storage'},
-  bellows:  {name:'ふいご',  icon:'💨',kind:'material'},
-  firebrick:{name:'耐火レンガ',icon:'🟥',kind:'material'},
-  powder:  {name:'火薬',  icon:'🎇',kind:'material'},
-  bomb:    {name:'爆薬',  icon:'🧨',kind:'material'},
-  compost:  {name:'堆肥箱',  icon:'♻',kind:'station'},
+  workbench:{name:'作業台',  icon:'🛠', kind:'station',field:'gather'},
+  mill:     {name:'粉引き機',icon:'⚙️',kind:'station',field:'farm'},
+  furnace:  {name:'炉',      icon:'🔥',kind:'station',field:'mine'},
+  farm:     {name:'畑',      icon:'🟩',kind:'plot',field:'gather'},
+  crate:    {name:'収納箱',  icon:'📦',kind:'storage',field:'gather'},
+  vault:    {name:'石蔵',    icon:'🏯',kind:'storage',field:'mine'},
+  bellows:  {name:'ふいご',  icon:'💨',kind:'material',field:'smith'},
+  firebrick:{name:'耐火レンガ',icon:'🟥',kind:'material',field:'smith'},
+  powder:  {name:'火薬',  icon:'🎇',kind:'material',field:'brew'},
+  bomb:    {name:'爆薬',  icon:'🧨',kind:'material',field:'brew'},
+  compost:  {name:'堆肥箱',  icon:'♻',kind:'station',field:'farm'},
   pantry:   {name:'保存食棚',icon:'🍱',kind:'station',
-             caps:[{cat:'food',add:60}]},
-  loom:     {name:'織機',    icon:'🪡',kind:'station'},
-  kitchen:  {name:'調理場',  icon:'🍳',kind:'station'},
+             caps:[{cat:'food',add:60}],field:'cook'},
+  loom:     {name:'織機',    icon:'🪡',kind:'station',field:'weave'},
+  kitchen:  {name:'調理場',  icon:'🍳',kind:'station',field:'cook'},
   /* 家畜は「設備」として扱う。飼葉を入れて待つと産物が出る仕組みで、
      並列数はその動物を何匹飼っているかになる */
-  chicken:  {name:'鶏',      icon:'🐔',kind:'station'},
-  goat:     {name:'山羊',    icon:'🐐',kind:'station'},
+  chicken:  {name:'鶏',      icon:'🐔',kind:'station',field:'farm'},
+  goat:     {name:'山羊',    icon:'🐐',kind:'station',field:'farm'},
 
   /* 住民。顔を覚えてもらうと、その人だけが扱う物を回してくれる。
      station として持つことで「その人に頼める」を表す */
-  trader:   {name:'行商人',  icon:'🛍',kind:'villager'},
-  smith:    {name:'鍛冶屋',  icon:'🔨',kind:'villager'},
-  herbalist:{name:'薬師',    icon:'🧪',kind:'villager'},
+  trader:   {name:'行商人',  icon:'🛍',kind:'villager',field:'trade'},
+  smith:    {name:'鍛冶屋',  icon:'🔨',kind:'villager',field:'trade'},
+  herbalist:{name:'薬師',    icon:'🧪',kind:'villager',field:'trade'},
 
-  stone_axe:{name:'石の斧',    icon:'🪓',kind:'tool'},
-  pickaxe:  {name:'石のツルハシ',icon:'⛏',kind:'tool'},
+  stone_axe:{name:'石の斧',    icon:'🪓',kind:'tool',field:'gather'},
+  pickaxe:  {name:'石のツルハシ',icon:'⛏',kind:'tool',field:'mine'},
   iron_axe: {name:'鉄の斧',    icon:'⚒',kind:'tool',
-             mods:[{k:'cd.log',mul:0.5}]},
-  shovel:   {name:'木のシャベル',icon:'🥄',kind:'tool'},
-  bucket:   {name:'木のバケツ',  icon:'🪣',kind:'tool'},
+             mods:[{k:'cd.log',mul:0.5}],field:'gather'},
+  shovel:   {name:'木のシャベル',icon:'🥄',kind:'tool',field:'gather'},
+  bucket:   {name:'木のバケツ',  icon:'🪣',kind:'tool',field:'gather'},
   lantern:  {name:'ランタン',    icon:'🏮',kind:'tool',
-             mods:[{k:'cd.ore',mul:0.7},{k:'cd.stone',mul:0.8}]},
-  rod:      {name:'釣竿',        icon:'🎣',kind:'tool'},
-  rod2:     {name:'丈夫な釣竿',  icon:'🪝',kind:'tool'},
-  cart:     {name:'荷車',        icon:'🛒',kind:'tool'},
-  boat:     {name:'小舟',        icon:'🛶',kind:'tool'},
+             mods:[{k:'cd.ore',mul:0.7},{k:'cd.stone',mul:0.8}],field:'mine'},
+  rod:      {name:'釣竿',        icon:'🎣',kind:'tool',field:'fish'},
+  rod2:     {name:'丈夫な釣竿',  icon:'🪝',kind:'tool',field:'fish'},
+  cart:     {name:'荷車',        icon:'🛒',kind:'tool',field:'trade'},
+  boat:     {name:'小舟',        icon:'🛶',kind:'tool',field:'fish'},
   steeltool:{name:'鋼の道具一式',icon:'🧰',kind:'tool',
              mods:[{k:'cd.ore',mul:0.6},{k:'cd.log',mul:0.8},
-                   {k:'cd.stone',mul:0.8},{k:'cd.boulder',mul:0.8}]},
+                   {k:'cd.stone',mul:0.8},{k:'cd.boulder',mul:0.8}],field:'smith'},
   charm:    {name:'守り袋',      icon:'🧿',kind:'tool',
              mods:[{k:'grow.wheat',mul:0.9},{k:'grow.potato',mul:0.9},
-                   {k:'grow.corn',mul:0.9}]},
+                   {k:'grow.corn',mul:0.9}],field:'farm'},
 };
 
 /* エリア。解禁は got: 条件で見る（材料として消える物を have: で見ると、
@@ -506,6 +507,26 @@ const CROPS={
   herb:  {name:'薬草',      icon:'🍃',seed:'🌱',grow:420,yield:4,unlock:'got:herb'},
 };
 
+/* 分野。その分野の行動を繰り返すとレベルが上がり、
+   上がるほど、その分野の待ち時間・成長・加工時間が短くなる。
+   step は1レベルに要る行動の回数、mul は1レベルごとの倍率。
+   どの行動がどの分野かは、ITEMS の field から引く。
+   戦闘と魔法は、まだ中身が無いので常にレベル1。 */
+const FIELDS={
+  gather:{name:'採集',icon:'🌿',step:14,mul:0.97},
+  farm:  {name:'農業',icon:'🌾',step:12,mul:0.97},
+  mine:  {name:'採掘',icon:'⛏',step:12,mul:0.97},
+  smith: {name:'鍛冶',icon:'🔥',step:10,mul:0.97},
+  fish:  {name:'釣り',icon:'🎣',step:8, mul:0.97},
+  cook:  {name:'調理',icon:'🍳',step:8, mul:0.97},
+  weave: {name:'裁縫',icon:'🧵',step:6, mul:0.97},
+  trade: {name:'交易',icon:'🛍',step:4, mul:0.97},
+  brew:  {name:'調合',icon:'⚗',step:6, mul:0.97},
+  fight: {name:'戦闘',icon:'⚔',step:8, mul:0.97},
+  magic: {name:'魔法',icon:'✨',step:8, mul:0.97},
+};
+const LV_MAX=10;
+
 /* 放置でたまる上限（待ち時間の何回分か）。調整タブで変更できる */
 const CAP_NODE=8, CAP_PLOT=12;
 /* 素材1種あたりの保管上限。収納箱1つごとに増え、CAP_MAX で頭打ちになる */
@@ -537,8 +558,9 @@ const KEY='kuchibashi-craft-v3';
 /* セーブの版。形を変えたら上げて、migrate に移行を書き足す。
    fresh に v を入れないのは、版を持たない古いセーブを
    Object.assign した時に「新しい版」と誤認しないため */
-const SAVE_V=4;
-const fresh=()=>({inv:{},flags:{},acc:{},plots:[],jobs:[],units:{},scale:1,tune:{},lastSeen:0});
+const SAVE_V=5;
+const fresh=()=>({inv:{},flags:{},acc:{},plots:[],jobs:[],units:{},xp:{},
+  scale:1,tune:{},lastSeen:0});
 
 /* セーブの形を今の版にそろえる。起動時と取り込み時の両方から通す */
 function migrate(){
@@ -547,6 +569,8 @@ function migrate(){
   if(!S.flags)S.flags={};
   if(!S.tune)S.tune={};
   if(!S.acc)S.acc={};
+  /* v4 以前: 分野ごとの行動の回数を持っていない。0から数え始める */
+  if(!S.xp||typeof S.xp!=='object')S.xp={};
   /* v1 以前: 次に採れる時刻を ready{} で持ち、plots に収穫待ちが無かった */
   if(!S.v&&S.ready)delete S.ready;
   S.plots=(S.plots||[]).map(p=>p?{crop:CROPS[p.crop]?p.crop:'wheat',
@@ -591,6 +615,32 @@ const ms=sec=>sec*1000/S.scale;
 const cnt=(c,id)=>c.inv[id]||0;
 
 /* 調整値を土台に、持っている道具の補正を重ねた実効値 */
+/* 効率の数字と分野の対応。
+   短いほど良い物（待ち時間・成長・加工時間）だけに効かせる。
+   収穫量は今はそのままにしてある。
+   毎回たどると重いので、一度引いたら覚えておく */
+const itemField=k=>(ITEMS[k]||{}).field||null;
+const KEYF={};
+function keyField(key){
+  if(key in KEYF)return KEYF[key];
+  const d=key.indexOf('.'),kind=key.slice(0,d),rest=key.slice(d+1);
+  let f=null;
+  if(kind==='grow')f='farm';
+  else if(kind==='cd'){const x=NODES.find(y=>y.id===rest);
+    if(x)f=itemField(Object.keys(x.yield)[0]);}
+  else if(kind==='time'){const x=RECIPES.find(y=>y.id===rest);
+    if(x)f=itemField(Object.keys(x.out)[0]);}
+  return KEYF[key]=(FIELDS[f]?f:null);
+}
+const xpOf=(c,f)=>(c.xp&&c.xp[f])||0;
+const lvOf=(c,f)=>FIELDS[f]
+  ?Math.min(LV_MAX,1+Math.floor(xpOf(c,f)/Math.max(1,tv('lv.'+f,FIELDS[f].step))))
+  :1;
+/* 行動を1回ぶん数える */
+const addXp=(c,f,x)=>{if(!FIELDS[f])return;
+  if(!c.xp)c.xp={};c.xp[f]=(c.xp[f]||0)+(x||1);};
+const xpFor=(c,k,x)=>addXp(c,itemField(k),x);
+
 function eff(c,key,base,min){
   let v=tv(key,base),add=0,mul=1;
   for(const id in ITEMS){
@@ -600,6 +650,8 @@ function eff(c,key,base,min){
       if(m.mul!==undefined)mul*=m.mul;
       if(m.add!==undefined)add+=m.add;});
   }
+  const f=keyField(key);
+  if(f)mul*=Math.pow(tv('lvmul.'+f,FIELDS[f].mul),lvOf(c,f)-1);
   return Math.max(min===undefined?0:min,Math.round((v+add)*mul));
 }
 const cdOf=(c,n)=>eff(c,'cd.'+n.id,n.cd,1);
@@ -631,6 +683,9 @@ function flagOk(c,f){
   /* min:<item>:<n> — n個以上持っていること。消費はしない */
   if(k==='min'){const j=v.lastIndexOf(':');
     return cnt(c,v.slice(0,j))>=(+v.slice(j+1)||1);}
+  /* lv:<分野>:<n> — その分野のレベルが n 以上 */
+  if(k==='lv'){const j=v.lastIndexOf(':');
+    return lvOf(c,v.slice(0,j))>=(+v.slice(j+1)||1);}
   return false;
 }
 
@@ -792,6 +847,7 @@ function gather(node){
   for(const k in tot){const g=giveIn(S,k,tot[k]);
     if(g>0)got.push(icoI(k)+ITEMS[k].name+'×'+g);}
   a.n-=taken;a.t=now();
+  xpFor(S,Object.keys(y)[0],1);
   toast(got.join(' / '));save();renderKeep();
 }
 /* 作れない理由。作れるなら null。
@@ -818,6 +874,7 @@ function craftOne(r){
     return;
   }
   for(const k in r.out)giveIn(S,k,r.out[k]);
+  xpFor(S,Object.keys(r.out)[0],1);
 }
 /* まとめて作る。材料・置き場・空いている設備のどれかが尽きたら、
    そこで止めて、何回できたかと止まった理由を1度だけ知らせる */
@@ -848,6 +905,7 @@ function collect(i){
   if(!r){S.jobs.splice(i,1);save();renderKeep();return;}
   if(!outFits(S,r)){toast(FULLMSG);return;}
   for(const k in r.out){giveIn(S,k,r.out[k]);names.push(icoI(k)+ITEMS[k].name+'×'+r.out[k]);}
+  xpFor(S,Object.keys(r.out)[0],1);
   S.jobs.splice(i,1);toast(names.join(' / '));save();renderKeep();
 }
 /* 完成した物をまとめて受け取る。1台ずつ開かずに済ませるため */
@@ -860,6 +918,7 @@ function collectAll(fid){
     if(!r){S.jobs.splice(i,1);continue;}
     if(!outFits(S,r)){blocked=true;continue;}
     for(const k in r.out)giveIn(S,k,r.out[k]);
+    xpFor(S,Object.keys(r.out)[0],1);
     S.jobs.splice(i,1);got++;
   }
   toast(got?'受け取った ×'+got:(blocked?FULLMSG:'完成した物がない'));
@@ -896,13 +955,14 @@ function harvest(i){const p=accPlot(S.plots[i]);if(!p||p.n<1)return;
   const take=Math.min(p.n,Math.floor(roomFor(S,k)/per));
   if(take<1){toast(FULLMSG);return;}
   const n=giveIn(S,k,take*per);
+  addXp(S,'farm',1);
   p.n-=take;p.at=now();toast(icoC(k)+cropOf(k).name+'×'+n);save();renderKeep();}
 
 /* ============================================================
    シミュレーター
    ============================================================ */
 function simulate(maxSec=86400){
-  const c={inv:{},flags:{},ready:{},plots:[],jobs:[],made:{},started:{}};
+  const c={inv:{},flags:{},ready:{},plots:[],jobs:[],made:{},started:{},xp:{}};
   const targets=RECIPES.filter(r=>!r.unlock.includes('never'));
   const log=[],actTicks=[];
   const pend=k=>c.jobs.reduce((s,j)=>{const r=RECIPES.find(x=>x.id===j.id);
@@ -945,12 +1005,14 @@ function simulate(maxSec=86400){
     NODES.filter(n=>nodeAvail(c,n)).forEach(n=>{
       if(t>=(c.ready[n.id]||0)){const y=yldOf(c,n);
         for(const k in y)giveIn(c,k,(y[k][0]+y[k][1])/2);
+        xpFor(c,Object.keys(y)[0],1);
         c.ready[n.id]=t+cdOf(c,n);acted=true;}});
 
     for(let i=c.jobs.length-1;i>=0;i--){
       if(t>=c.jobs[i].done){
         const r=RECIPES.find(x=>x.id===c.jobs[i].id);
         for(const k in r.out)giveIn(c,k,r.out[k]);
+        xpFor(c,Object.keys(r.out)[0],1);
         c.made[r.id]=1;qDirty=true;
         if(!log.find(x=>x.id===r.id))log.push(entry(r,t));
         c.jobs.splice(i,1);acted=true;}}
@@ -972,7 +1034,8 @@ function simulate(maxSec=86400){
     c.plots.forEach((p,i)=>{
       if(!p)c.plots[i]={crop:pickCrop(),at:t};
       else if(t>=p.at+growOf(c,p.crop)){
-        giveIn(c,p.crop,cropYield(c,p.crop));c.plots[i]=null;acted=true;}});
+        giveIn(c,p.crop,cropYield(c,p.crop));addXp(c,'farm',1);
+        c.plots[i]=null;acted=true;}});
     for(const r of targets){
       if(!allOk(c,r.unlock)||!stationOk(c,r)||!slotOk(c,r)||!limitOk(c,r))continue;
       const inp=inputsOf(r);
@@ -984,7 +1047,8 @@ function simulate(maxSec=86400){
       for(const k in inp)c.inv[k]=cnt(c,k)-inp[k];
       c.started[r.id]=1;qDirty=true;
       if(r.time){c.jobs.push({id:r.id,station:stationFor(c,r),done:t+timeOf(c,r)});}
-      else{for(const k in r.out)giveIn(c,k,r.out[k]);c.made[r.id]=1;
+      else{for(const k in r.out)giveIn(c,k,r.out[k]);
+        xpFor(c,Object.keys(r.out)[0],1);c.made[r.id]=1;
         if(!log.find(x=>x.id===r.id))log.push(entry(r,t));}
       acted=true;break;
     }
@@ -1436,9 +1500,31 @@ function plotDetail(i){
   return h;
 }
 
+/* 分野ごとのレベル。何回やったか、あと何回で上がるかを出す */
+function levelsHtml(){
+  const rows=Object.keys(FIELDS).map(f=>{
+    const d=FIELDS[f],lv=lvOf(S,f),xp=xpOf(S,f);
+    const step=Math.max(1,tv('lv.'+f,d.step));
+    const top=lv>=LV_MAX;
+    const into=top?step:xp-(lv-1)*step;
+    const pct=top?100:Math.max(0,Math.min(100,into/step*100));
+    const has=Object.keys(ITEMS).some(k=>ITEMS[k].field===f);
+    return '<div class="tr" style="margin-top:6px"><div class="tl">'+d.icon+' '+d.name+
+      (has?'':'<span class="tag s">これから</span>')+'</div>'+
+      '<div class="lvv">Lv '+lv+'</div></div>'+
+      '<div class="bar'+(top?' gold':'')+'"><i style="width:'+pct+'%"></i></div>'+
+      '<div class="sub">'+(top?'ここまで'
+        :'あと '+Math.max(0,step-into)+' 回で Lv '+(lv+1))+
+      '　これまで '+xp+' 回</div>';
+  }).join('');
+  return '<div class="card"><h2 style="margin-top:0">分野</h2>'+
+    '<div class="sub">その分野のことを繰り返すほど上がる。'+
+    '上がるほど、その分野の待ち時間・育ち・加工が短くなる。</div>'+
+    rows+'</div>';
+}
 function viewCodex(){
   const vis=RECIPES.filter(r=>ok(r.reveal));
-  return vis.map(r=>{
+  return levelsHtml()+vis.map(r=>{
     const first=Object.keys(r.out)[0],it=ITEMS[first];
     if(ok(r.unlock))return '<div class="card"><div class="row">'+
       '<div class="ico">'+(it?icoI(first):'❔')+'</div><div class="grow">'+
