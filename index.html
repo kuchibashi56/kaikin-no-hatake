@@ -213,6 +213,8 @@ const ITEMS={
   vault:    {name:'石蔵',    icon:'🏯',kind:'storage'},
   bellows:  {name:'ふいご',  icon:'💨',kind:'material'},
   firebrick:{name:'耐火レンガ',icon:'🟥',kind:'material'},
+  powder:  {name:'火薬',  icon:'🎇',kind:'material'},
+  bomb:    {name:'爆薬',  icon:'🧨',kind:'material'},
   compost:  {name:'堆肥箱',  icon:'♻',kind:'station'},
   pantry:   {name:'保存食棚',icon:'🍱',kind:'station',
              caps:[{cat:'food',add:60}]},
@@ -469,7 +471,16 @@ const RECIPES=[
   {id:'cornbread',out:{cornbread:2},inputs:{corn:3,flour:2,milk:1},station:['kitchen'],time:300,
    unlock:['got:corn'],reveal:['got:cseed'],hint:'新しい穀物を焼いた物'},
 
-  {id:'frontier',out:{},inputs:{cornbread:2,steel:2,spice:2},station:['workbench'],
+  /* ---- 畑の時間を、採掘の時間に換える ---- */
+  {id:'powder',out:{powder:2},inputs:{herb:8,charcoal:2},station:['mill'],time:120,
+   unlock:['got:herb','got:mill'],reveal:['got:mill'],hint:'薬草を挽いて炭と混ぜた粉'},
+  {id:'bomb',out:{bomb:1},inputs:{powder:3,clay:2,rope:1},station:['workbench'],
+   unlock:['got:powder'],reveal:['got:powder'],hint:'岩を一息に崩すための物'},
+  {id:'blast',out:{ore:18},inputs:{bomb:1},station:null,
+   unlock:['got:bomb','have:pickaxe'],reveal:['got:bomb'],
+   hint:'岩に仕掛けて崩す。待たずに鉱石が手に入る'},
+
+  {id:'frontier',out:{},inputs:{bomb:2,steel:2,spice:2},station:['workbench'],
    unlock:['never'],reveal:['got:charm'],hint:'さらに先の何か … まだ作れない'},
 ];
 
@@ -490,6 +501,7 @@ const CROPS={
   wheat: {name:'麦',        icon:'🌾',seed:'🌱',grow:300,yield:3,unlock:'start'},
   potato:{name:'じゃがいも',icon:'🥔',seed:'🌱',grow:600,yield:5,unlock:'have:shovel'},
   corn:  {name:'とうもろこし',icon:'🌽',seed:'🌱',grow:600,yield:8,unlock:'have:cseed'},
+  herb:  {name:'薬草',      icon:'🍃',seed:'🌱',grow:420,yield:4,unlock:'got:herb'},
 };
 
 /* 放置でたまる上限（待ち時間の何回分か）。調整タブで変更できる */
