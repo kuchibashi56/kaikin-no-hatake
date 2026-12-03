@@ -1522,9 +1522,17 @@ function levelsHtml(){
     '上がるほど、その分野の待ち時間・育ち・加工が短くなる。</div>'+
     rows+'</div>';
 }
+/* 分野のタブ。レベルと、これから増える分野をここにまとめる */
+function viewLevels(){
+  const yet=Object.keys(FIELDS).filter(f=>!Object.keys(ITEMS).some(k=>ITEMS[k].field===f));
+  return levelsHtml()+
+    (yet.length?'<div class="card sub">'+
+      yet.map(f=>FIELDS[f].icon+FIELDS[f].name).join('　')+
+      ' は、まだ中身が無い。これから増える分野。</div>':'');
+}
 function viewCodex(){
   const vis=RECIPES.filter(r=>ok(r.reveal));
-  return levelsHtml()+vis.map(r=>{
+  return vis.map(r=>{
     const first=Object.keys(r.out)[0],it=ITEMS[first];
     if(ok(r.unlock))return '<div class="card"><div class="row">'+
       '<div class="ico">'+(it?icoI(first):'❔')+'</div><div class="grow">'+
@@ -1680,6 +1688,7 @@ const TABS=[
   {id:'area', label:'エリア',icon:'🗺',view:viewArea},
   {id:'fac',  label:'施設',  icon:'🛠',view:viewFac},
   {id:'codex',label:'図鑑',  icon:'📖',view:viewCodex},
+  {id:'lv',   label:'分野',  icon:'📊',view:viewLevels},
   {id:'tune', label:'調整',  icon:'🎚',view:viewTune},
 ];
 function render(){
