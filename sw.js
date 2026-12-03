@@ -1,7 +1,7 @@
 /* 解禁の畑 — service worker
    ゲームを更新したら、次行の版番号を1つ上げてから push すること。
    版番号を上げないと、端末側は古いキャッシュを返し続ける。 */
-const CACHE = 'kaikin-v31';
+const CACHE = 'kaikin-v32';
 const ASSETS = [
   './',
   './index.html',
@@ -112,8 +112,40 @@ self.addEventListener('activate', (e) => {
   );
 });
 
+/* 画面そのものかどうか */
+function isPage(req) {
+  if (req.mode === 'navigate') return true;
+  try {
+    const u = new URL(req.url);
+    return u.pathname.endsWith('/') || u.pathname.endsWith('/index.html');
+  } catch (err) {
+    return false;
+  }
+}
+
 self.addEventListener('fetch', (e) => {
   if (e.request.method !== 'GET') return;
+
+  if (isPage(e.request)) {
+    /* 画面は、まず新しい物を取りに行く。取れたら控えも入れ替える。
+       取れなければ控えを出す（圏外でもそのまま遊べる） */
+    e.respondWith(
+      fetch(e.request)
+        .then((res) => {
+          /* 中身が正しいときだけ控えを入れ替える。
+             404 や 503 を控えに入れると、次からそれが出続ける */
+          if (!res || !res.ok) throw new Error('bad response');
+          const copy = res.clone();
+          caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+          return res;
+        })
+        .catch(() => caches.match(e.request)
+          .then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  /* 画像や manifest は控え優先。数が多く、めったに変わらない */
   e.respondWith(
     caches.match(e.request).then((hit) => hit || fetch(e.request))
   );
