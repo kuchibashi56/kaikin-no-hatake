@@ -55,6 +55,8 @@
   button:disabled{background:#2a241e;color:#6f655a}
   button.alt{background:#c9a227}
   button.ghost{background:transparent;border:1px solid #3a322a;color:#a89c8c;font-weight:500}
+  /* まとめて作る。主役の隣に置くので、幅を詰めて控えめに見せる */
+  button.many{padding:9px 9px;font-size:13px;font-weight:600}
   /* 押せないボタンは必ず沈んで見せる。上の button:disabled だけだと
      後から来る button.alt に同じ詳細度で負け、金色のまま残っていた */
   button:disabled,button.alt:disabled,button.ghost:disabled{
@@ -792,28 +794,54 @@ function gather(node){
   a.n-=taken;a.t=now();
   toast(got.join(' / '));save();renderKeep();
 }
-function craft(r){
+/* 作れない理由。作れるなら null。
+   まとめて作るときは、これが出た所で止める */
+function whyNot(r){
+  if(!ok(r.unlock)||!stationOk(S,r))return 'まだ作れない';
+  if(!affordIn(S,inputsOf(r)))return '材料が足りない';
+  if(!limitOk(S,r))return 'これ以上は置けない。石蔵を建てると枠が増える';
+  if(!slotOk(S,r)){const st=stationFor(S,r);
+    return '空いている'+(st&&ITEMS[st]?ITEMS[st].name:'設備')+'がない';}
+  if(!r.time&&!outFits(S,r))return FULLMSG;
+  return null;
+}
+/* 1回ぶん。作れるかどうかは whyNot で先に見ておくこと */
+function craftOne(r){
   const inp=inputsOf(r);
-  if(!ok(r.unlock)||!stationOk(S,r)||!affordIn(S,inp)||!slotOk(S,r))return;
-  if(!limitOk(S,r)){toast('これ以上は置けない。石蔵を建てると枠が増える');return;}
-  if(!r.time&&!outFits(S,r)){toast(FULLMSG);return;}
   for(const k in inp)S.inv[k]=count(k)-inp[k];
   if(r.time){
     const st=stationFor(S,r);
     syncUnits(st);
     const u=freeUnit(st,!!r.hot);
-    if(u<0){toast('空いている'+ITEMS[st].name+'がない');return;}
     const span=ms(timeAt(r,st,u));
     S.jobs.push({id:r.id,station:st,u:u,dur:span,done:now()+span});
-    toast('🔥 投入した');
-  }else{
-    const names=[];
-    for(const k in r.out){giveIn(S,k,r.out[k]);names.push(icoI(k)+ITEMS[k].name+'×'+r.out[k]);}
-    const first=ITEMS[Object.keys(r.out)[0]];
-    toast((first&&first.kind==='material'?'':'🎉 ')+names.join(' / '));
+    return;
   }
+  for(const k in r.out)giveIn(S,k,r.out[k]);
+}
+/* まとめて作る。材料・置き場・空いている設備のどれかが尽きたら、
+   そこで止めて、何回できたかと止まった理由を1度だけ知らせる */
+function craftN(r,n){
+  const tally={};let made=0,why=null;
+  for(let i=0;i<n;i++){
+    why=whyNot(r);
+    if(why)break;
+    craftOne(r);made++;
+    if(!r.time)for(const k in r.out)tally[k]=(tally[k]||0)+r.out[k];
+  }
+  if(!made){toast(why||'作れない');return;}
+  let msg;
+  if(r.time){
+    msg='🔥 投入した'+(made>1?' ×'+made:'');
+  }else{
+    const first=ITEMS[Object.keys(r.out)[0]];
+    msg=(first&&first.kind==='material'?'':'🎉 ')+
+      Object.keys(tally).map(k=>icoI(k)+ITEMS[k].name+'×'+tally[k]).join(' / ');
+  }
+  toast(msg+(made<n&&why?'（'+why+'）':''));
   syncPlots();save();renderKeep();
 }
+function craft(r){craftN(r,1);}
 function collect(i){
   const j=S.jobs[i];if(!j||now()<j.done)return;
   const r=RECIPES.find(x=>x.id===j.id),names=[];
@@ -1211,7 +1239,9 @@ function recipeCard(r){
       Math.floor(count(r.limit.item))+' / '+limitOf(S,r)+
       '（石蔵1つにつき +'+tv('limit.'+r.id+'.per',r.limit.per)+'）</div>':'')+
     '</div><button class="alt" onclick="craft(RECIPES.find(x=>x.id===\''+r.id+'\'))"'+
-    (can?'':' disabled')+'>'+(r.time?'投入':'作る')+'</button></div></div>';
+    (can?'':' disabled')+'>'+(r.time?'投入':'作る')+'</button>'+
+    '<button class="ghost many" onclick="craftN(RECIPES.find(x=>x.id===\''+r.id+'\'),10)"'+
+    (can?'':' disabled')+'>×10</button></div></div>';
 }
 
 /* --- 施設 --- */
